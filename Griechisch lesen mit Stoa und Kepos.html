@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Griechisch lesen mit Stoa und Kepos</title>
+<meta name="claude:search" content="Interaktiver 15-Minuten-Kurs, in dem Oberstufenschüler das griechische Alphabet (Kleinbuchstaben, als Bonus Großbuchstaben) mit Begriffen aus Stoa und Kepos lesen lernen. In sechs Stationen werden Buchstaben eingeführt, Wörter wie λόγος, κῆπος oder ἀταραξία transkribiert und Buchstaben im Blitzquiz abgefragt, danach folgen ein Tempo-Lesen und eine Inschriften-Runde. Gestaltet im Stil rotfiguriger Vasenmalerei mit Mäanderbändern.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=Noto+Serif:wght@400;700&family=Marcellus&family=Alegreya+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#c45f2c,#110c09);--ink:light-dark(#150e0a,#efdcc4);--pan:light-dark(#150e0a,#1f140e);--pin:#f1e2cc;--mut:#bfa78f;--acc:light-dark(#ec8f55,#dd7a3c);--ok:#a7cf82;--bad:#ff9178}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.05;margin:0 0 .4em}
+.gr{font-family:"GFS Didot","Noto Serif",Georgia,serif}
+button{font:inherit;cursor:pointer;border:0;border-radius:6px;min-height:44px;padding:.5em 1.1em}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.meander{height:18px;background:var(--ink);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='18'%3E%3Cpath d='M0 16H20V2H6V12H15V7H10' fill='none' stroke='black' stroke-width='2.4'/%3E%3C/svg%3E") repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='18'%3E%3Cpath d='M0 16H20V2H6V12H15V7H10' fill='none' stroke='black' stroke-width='2.4'/%3E%3C/svg%3E") repeat-x}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{max-width:1240px;margin:auto;padding:18px 16px 10px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+header h1{font-size:clamp(22px,3.4vw,32px);margin:0}
+.meta{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-weight:700}
+#clock{font-variant-numeric:tabular-nums}
+.dots{display:flex;gap:6px}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);display:block}.dots i.on{background:var(--ink)}
+</style>
+<header>
+  <h1><span class="gr">Ἀλφάβητος</span> · Lesen mit Stoa &amp; Kepos</h1>
+  <div class="meta"><span>⏳ <span id="clock">0:00</span> / ca. 15:00</span><span id="pts">0 Punkte</span><span class="dots" id="dots"></span></div>
+</header>
+<div class="meander"></div>
+
+<style>
+main{max-width:1240px;margin:auto;padding:24px 16px 40px}
+.panel{background:var(--pan);color:var(--pin);border-radius:14px;padding:clamp(18px,3vw,34px)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.tondo{aspect-ratio:1;max-width:380px;width:100%;margin:auto;border-radius:50%;background:var(--pan);color:var(--pin);display:grid;place-items:center;box-shadow:0 0 0 10px var(--bg),0 0 0 14px var(--pan),0 0 0 22px var(--bg),0 0 0 25px var(--pan);padding:24px;text-align:center}
+.tondo.blink{animation:blink 1.8s ease-in-out 1}
+@keyframes blink{50%{box-shadow:0 0 0 10px var(--bg),0 0 0 14px var(--bad),0 0 0 22px var(--bg),0 0 0 25px var(--bad)}}
+.tondo .gr{font-size:clamp(44px,9vw,84px);line-height:1}
+.tondo small{display:block;color:var(--acc);font-size:15px;margin-top:10px}
+.big{font-size:clamp(32px,5vw,52px)}
+.lead{font-size:19px;max-width:60ch}
+.plan{list-style:none;padding:0;margin:18px 0;display:grid;gap:8px}
+.jump{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--pan);color:var(--pin);border:2px solid transparent;padding:.55em 1em}.jump:hover{border-color:var(--acc)}.jump b{min-width:4.5em;color:var(--acc)}.jump span::after{content:' →';color:var(--acc)}
+.go{background:var(--acc);color:#150e0a;font-weight:700;font-size:18px;padding:.6em 1.6em}
+.ghost{background:transparent;color:var(--pin);border:2px solid var(--mut)}
+.kicker{color:var(--acc);font-weight:700;margin:0 0 4px}
+</style>
+<main id="app" aria-live="polite"></main>
+
+<style>
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin:18px 0}
+.wcard{border:2px solid #3a2a1f;border-radius:12px;padding:18px}
+.wcard .gr{font-size:46px;line-height:1.1}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.lt{display:flex;flex-direction:column;align-items:center;min-width:42px;padding:4px 6px;border-radius:8px;background:#2a1c13;color:var(--pin)}
+.lt .gr{font-size:30px;line-height:1.2}.lt span:last-child{font-size:15px;color:var(--mut);min-height:1.2em}
+.lt.new{background:var(--acc);color:#150e0a}.lt.new span:last-child{color:#150e0a;font-weight:700}
+button.lt{min-height:64px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:12px;margin:16px 0}
+.tile{background:#2a1c13;border-radius:12px;padding:14px}
+.tile .gr{font-size:52px;line-height:1;color:var(--acc)}
+.tile b{display:block;margin-top:6px}.tile p{margin:4px 0 0;font-size:15px;color:var(--mut)}
+.trap{display:inline-block;background:var(--bad);color:#150e0a;font-size:13px;font-weight:700;border-radius:4px;padding:0 6px;margin-left:6px}
+.note{border-left:4px solid var(--acc);padding:6px 12px;margin:12px 0;color:var(--pin)}
+.ctx{color:var(--mut);font-size:16px;margin:6px 0 0}
+.ask{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.ask input{font:inherit;font-size:20px;padding:.45em .7em;border-radius:6px;border:2px solid var(--mut);background:#fff;color:#150e0a;flex:1 1 220px;max-width:420px}
+.fb{min-height:1.6em;font-weight:700}.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0;max-width:620px}
+.opt{background:#2a1c13;color:var(--pin);border:2px solid #4a3527;font-size:20px;text-align:left}
+.opt:hover{border-color:var(--acc)}.opt.right{background:var(--ok);color:#150e0a}.opt.wrong{background:var(--bad);color:#150e0a}
+.opt kbd{opacity:.55;font-size:14px;margin-right:8px;font-family:inherit}
+.flash{font-size:clamp(90px,16vw,150px)!important}
+.stone{background:#d9d1c4;color:#2b2420;border-radius:6px;padding:22px;text-align:center;letter-spacing:.12em;font-size:clamp(28px,5vw,46px);box-shadow:inset 0 0 30px #0004;margin:16px 0}
+.caps{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin:14px 0}
+.caps div{background:#2a1c13;border-radius:8px;text-align:center;padding:6px}
+.caps .gr{font-size:28px}.caps small{display:block;color:var(--mut)}
+.caps .n{outline:2px solid var(--acc)}.caps .f{outline:2px solid var(--bad)}
+.bar{height:10px;background:#2a1c13;border-radius:5px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:var(--acc);transition:width 1s linear}
+.stat{display:flex;gap:28px;flex-wrap:wrap;margin:12px 0}.stat b{display:block;font-family:Marcellus,serif;font-size:44px;color:var(--acc);line-height:1}
+.small{font-size:14px;color:var(--mut)}
+.wgrid{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.wgrid button{background:#2a1c13;color:var(--pin);font-size:26px;min-width:48px;padding:.2em .5em;border:2px solid transparent}
+.wgrid button.on{border-color:var(--acc)}.wgrid button.done{color:var(--ok)}
+.wbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:700px){.wbox{grid-template-columns:minmax(0,1fr)}}
+.pad{position:relative;background:#241810;border-radius:12px;width:100%;max-width:360px;aspect-ratio:100/110;margin:auto}
+.pad.wide{max-width:none;aspect-ratio:400/110}
+.pad svg,.pad canvas{position:absolute;inset:0;width:100%;height:100%}
+.pad canvas{touch-action:none;cursor:crosshair}
+.ln{stroke:#6b5240;stroke-width:.6;stroke-dasharray:2 2}.ln.b{stroke:#a3826a;stroke-dasharray:none}
+.gd{fill:none;stroke:#f1e2cc2a;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.an{fill:none;stroke:var(--acc);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.sn circle{fill:var(--pin)}.sn text{font:700 7px "Alegreya Sans",sans-serif;fill:#150e0a;text-anchor:middle;dominant-baseline:central}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.sol{font-size:clamp(40px,7vw,64px);color:var(--acc);margin:10px 0}
+</style>
+
+<div class="meander"></div>
+<style>footer{max-width:1240px;margin:auto;padding:14px 16px 26px;font-size:15px}</style>
+<footer>Akzente und Hauchzeichen zunächst einfach überlesen – nur ‘ (Spiritus asper) heißt: h davor. Transkription: η = ē, ω = ō, υ = y, φ = ph, χ = ch, θ = th. Beim Eintippen sind e/ē, f/ph, u/y und fehlendes h erlaubt.</footer>
+
+<script>
+{
+const L={'α':['Alpha','a','wie a'],'β':['Beta','b','sieht aus wie ein hohes ß – ist aber b'],'γ':['Gamma','g','sieht aus wie y – ist aber g',1],'δ':['Delta','d','ein d mit eingerolltem Kopf'],'ε':['Epsilon','e','kurzes e, wie ein gespiegeltes 3'],'ζ':['Zeta','z','gesprochen „ds“: ein Haken mit Schwanz'],'η':['Eta','ē','sieht aus wie n – ist aber langes e',1],'θ':['Theta','th','das Ei mit Querstrich'],'ι':['Iota','i','ein i ohne Punkt'],'κ':['Kappa','k','wie k'],'λ':['Lambda','l','ein Zelt mit Bein: l'],'μ':['My','m','u mit Schwänzchen vorne – ist m',1],'ν':['Ny','n','sieht aus wie v – ist aber n',1],'ξ':['Xi','x','gesprochen ks: die Kringel-Feder'],'ο':['Omikron','o','kurzes o – „kleines o“'],'π':['Pi','p','das π aus Mathe'],'ρ':['Rho','r','sieht aus wie p – ist aber r',1],'σ':['Sigma','s','s am Wortanfang und in der Mitte'],'ς':['Sigma (Endform)','s','dasselbe s, nur am Wortende'],'τ':['Tau','t','t ohne Fuß'],'υ':['Ypsilon','y','sieht aus wie u – gesprochen ü; aber ου = u, ευ = eu',1],'φ':['Phi','ph','gesprochen f: Kreis mit Strich'],'χ':['Chi','ch','sieht aus wie x – ist aber ch wie in „Bach“',1],'ψ':['Psi','ps','der Dreizack: ps'],'ω':['Omega','ō','sieht aus wie w – ist aber langes o („großes o“)',1]};
+const FF={'γ':'y','η':'n','μ':'u','ν':'v','ρ':'p','υ':'u','χ':'x','ω':'w','ε':'s','ς':'c'};
+const FFU={'Η':'h','Ρ':'p','Χ':'x','Γ':'r','Λ':'a','Σ':'e','Δ':'a','Π':'n','Ω':'n'};
+const ST=[
+ {sch:'Stoa',neu:['σ','ς','τ','ο','α','λ','γ'],w:[['στοά','stoa','Säulenhalle','In der „bunten Halle“ (Stoa Poikilē) in Athen lehrte Zenon – daher „Stoiker“.'],['λόγος','logos','Vernunft, Wort','Für die Stoa durchwaltet der Logos die ganze Welt.']],x:[]},
+ {sch:'Kepos',neu:['κ','η','π','φ','ι'],w:[['κῆπος','kēpos','Garten','Epikurs Schule traf sich in einem Garten – daher „Kepos“.'],['φίλος','philos','Freund','Für Epikur gehört Freundschaft zum Wichtigsten für ein glückliches Leben.']],x:[['σοφία','sophia','Weisheit'],['φιλοσοφία','philosophia','Liebe zur Weisheit']]},
+ {sch:'Kepos',neu:['δ','ν','ρ','ξ'],w:[['ἡδονή','hēdonē','Lust','Ziel des Lebens bei Epikur – gemeint ist vor allem Freiheit von Schmerz.'],['ἀταραξία','ataraxia','Seelenruhe','Die ungestörte Ruhe der Seele: Ideal des Epikureers.']],x:[['ἀπονία','aponia','Schmerzlosigkeit'],['φρόνησις','phronēsis','Einsicht, Klugheit']],note:'Das Häkchen ‘ über ἡ ist der Spiritus asper: sprich ein h davor. Das umgekehrte ’ (Spiritus lenis) sprichst du nicht.'},
+ {sch:'Stoa',neu:['θ','ε','μ'],w:[['ἀπάθεια','apatheia','Freiheit von Leidenschaften','Der stoische Weise lässt sich von Affekten (πάθη) nicht beherrschen.'],['κόσμος','kosmos','Weltordnung','Der Kosmos ist für die Stoa vernünftig geordnet und vom Logos durchdrungen.']],x:[['ἀρετή','aretē','Tugend'],['ἄτομος','atomos','unteilbar (Atom)'],['κενόν','kenon','das Leere (Epikur)']]},
+ {sch:'Stoa & Kepos',neu:['ψ','υ','χ'],w:[['ψυχή','psychē','Seele','Für Epikur aus Atomen gebaut, für die Stoa ein Hauch des göttlichen Pneuma.'],['φύσις','physis','Natur','„Gemäß der Natur leben“ – so formuliert die Stoa das Lebensziel.']],x:[['τύχη','tychē','Zufall, Schicksal'],['εὐδαιμονία','eudaimonia','Glückseligkeit']],note:'υ in Doppellauten: ευ = eu, ου = u (wie in Ἐπίκουρος = Epikuros).'},
+ {sch:'Stoa & Kepos',neu:['β','ζ','ω'],w:[['βίος','bios','Leben, Lebensweise','Wie soll man leben? Die Grundfrage beider Schulen.'],['ζωή','zōē','Leben (das Lebendige)','Für die Stoiker ist sogar die ganze Welt ein Lebewesen.']],x:[['σῶμα','sōma','Körper'],['λάθε βιώσας','lathe biōsas','Lebe im Verborgenen! (Epikur)'],['κατὰ φύσιν ζῆν','kata physin zēn','Der Natur gemäß leben! (Stoa)']]}
+];
+const CAPS=[['ΣΤΟΑ ΠΟΙΚΙΛΗ','stoa poikilē','die bunte Säulenhalle'],['ΖΗΝΩΝ','zēnōn','Gründer der Stoa'],['ΕΠΙΚΟΥΡΟΣ','epikuros','Gründer des Kepos'],['ΧΡΥΣΙΠΠΟΣ','chrysippos','„zweiter Gründer“ der Stoa'],['ΚΛΕΑΝΘΗΣ','kleanthēs','Nachfolger Zenons'],['ΤΕΤΡΑΦΑΡΜΑΚΟΣ','tetrapharmakos','Epikurs „Vierfach-Heilmittel“'],['ΔΙΟΓΕΝΗΣ','diogenēs','ließ Epikurs Lehre in Oinoanda in Stein meißeln'],['ΑΤΑΡΑΞΙΑ','ataraxia','Seelenruhe']];
+const POOL=ST.flatMap(s=>[...s.w,...s.x]);
+const app=document.getElementById('app');
+const base=c=>c.normalize('NFD')[0];
+const strip=w=>w.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z]/g,'').replace(/ph/g,'F').replace(/[kc]h/g,'X').replace(/th/g,'Q').replace(/ps/g,'P').replace(/ks/g,'x').replace(/h/g,'').replace(/f/g,'F').replace(/c/g,'k').replace(/y/g,'u');
+const falseRead=g=>[...strip(g)].map(c=>FF[c]??FFU[c]??(L[c.toLowerCase()]?.[1]??c)).join('').replace(/ē/g,'e').replace(/ō/g,'o').toLowerCase();
+const learned=i=>ST.slice(0,i+1).flatMap(s=>s.neu);
+
+let S={scr:'start',si:0,ph:'learn',k:0,pts:0,el:0,run:false,tries:0,best:0};
+try{S.best=+localStorage.getItem('alph-best')||0}catch(e){}
+let last=Date.now();
+setInterval(()=>{const n=Date.now();if(S.run)S.el+=(n-last)/1000;last=n;const s=S.el|0;document.getElementById('clock').textContent=(s/60|0)+':'+String(s%60).padStart(2,'0')},500);
+
+function hud(){document.getElementById('pts').textContent=S.pts+' Punkte';const steps=['s0','s1','s2','s3','s4','s5','tempo','bonus'];const cur=S.scr==='station'?S.si:S.scr==='tempo'?6:S.scr==='bonus'?7:S.scr==='end'||S.scr==='write'?8:-1;document.getElementById('dots').innerHTML=steps.map((_,i)=>`<i class="${i<cur?'on':''}" title="${i<6?'Station '+(i+1):i==6?'Tempo-Lesen':'Bonus'}"></i>`).join('')}
+function go(o){Object.assign(S,o);render()}
+const letters=(w,neu,hide)=>[...w].map(c=>{const b=base(c);if(c===' ')return'<span style="width:14px"></span>';const d=L[b];if(!d)return'';return hide?`<button class="lt" data-s="${d[1]}"><span class="gr">${c}</span><span></span></button>`:`<div class="lt ${neu.includes(b)?'new':''}"><span class="gr">${c}</span><span>${d[1]}</span></div>`}).join('');
+
+const STK={
+'α':['M66 50C60 43 38 42 34 58C30 72 45 80 55 72C62 66 66 55 68 46C66 60 66 72 74 76'],
+'β':['M36 100L36 32C36 16 62 14 62 30C62 42 48 44 44 44C62 44 68 56 66 64C64 76 46 78 36 70'],
+'γ':['M28 48C38 44 46 56 50 72C54 82 52 100 46 98C40 96 46 80 52 70C58 58 64 48 72 45'],
+'δ':['M64 20C56 12 38 14 42 26C46 36 66 44 66 60C66 74 54 78 46 77C36 76 32 66 34 58C36 48 46 44 54 42'],
+'ε':['M62 50C56 43 38 44 40 54C41 60 50 60 54 60C44 60 34 64 36 70C38 78 56 78 64 72'],
+'ζ':['M40 18C46 22 56 20 64 16C46 30 30 48 32 64C34 76 58 74 60 84C62 94 52 98 48 96'],
+'η':['M30 50C36 44 40 48 40 54L40 76L40 58C42 48 54 44 60 48C66 52 66 60 66 66L66 100'],
+'θ':['M50 16C34 16 32 40 32 46C32 56 36 76 50 76C64 76 68 56 68 46C68 36 66 16 50 16','M32 46L68 46'],
+'ι':['M48 45L48 70C48 76 54 77 58 74'],
+'κ':['M36 45L36 76','M62 45L38 62L64 77'],
+'λ':['M36 15C44 16 48 26 52 40L66 76','M52 46L34 76'],
+'μ':['M36 45L36 100L36 64C36 74 44 78 52 74C58 70 60 62 60 45L60 70C60 76 64 77 68 74'],
+'ν':['M32 46C38 46 40 52 46 76C54 64 62 54 66 45'],
+'ξ':['M42 15C48 20 58 18 64 14C52 22 40 22 40 32C40 40 50 42 58 42C44 42 34 48 34 58C34 70 58 72 60 84C62 94 52 98 48 96'],
+'ο':['M52 45C40 45 34 54 34 61C34 70 42 77 50 77C60 77 66 69 66 61C66 52 60 45 52 45'],
+'π':['M30 48C36 44 44 46 70 45','M42 46C42 60 40 70 36 76','M60 46L60 70C60 76 64 77 68 74'],
+'ρ':['M38 100L38 58C38 48 44 44 52 44C62 44 66 52 66 60C66 70 60 76 52 76C46 76 40 72 38 68'],
+'σ':['M70 45L50 45C40 45 34 52 34 61C34 70 42 77 50 77C60 77 64 69 64 61C64 52 58 45 50 45'],
+'ς':['M64 48C58 43 38 44 36 58C34 70 56 74 58 84C60 94 50 98 46 96'],
+'τ':['M30 46L68 46','M50 46L50 70C50 76 56 77 60 74'],
+'υ':['M32 50C36 45 40 48 40 56C40 70 44 77 52 77C62 77 68 66 66 45'],
+'φ':['M44 46C34 50 32 58 32 62C32 72 40 77 50 77C60 77 68 70 68 60C68 50 62 45 56 45','M52 15L48 100'],
+'χ':['M32 45C38 45 42 50 48 62L62 98C64 100 68 100 70 98','M68 45L32 100'],
+'ψ':['M30 48C34 45 38 48 38 56C38 70 44 77 50 77C58 77 66 68 68 45','M52 15L48 100'],
+'ω':['M40 46C32 52 30 70 38 76C44 80 50 72 50 62C50 72 56 80 62 76C70 70 68 52 60 46']};
+const ORD=learned(5);
+const lines=w=>`<line class="ln" x1="0" x2="${w}" y1="15" y2="15"/><line class="ln" x1="0" x2="${w}" y1="45" y2="45"/><line class="ln b" x1="0" x2="${w}" y1="76" y2="76"/><line class="ln" x1="0" x2="${w}" y1="100" y2="100"/>`;
+let wdone=new Set(),dq=[],anT=[];
+function pad(cv){const ctx=cv.getContext('2d');let dn=false;const fit=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;ctx.lineWidth=Math.max(3,r.width/70)*d;ctx.lineCap=ctx.lineJoin='round';ctx.strokeStyle='#f1e2cc'};fit();
+ const p=e=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;return[(e.clientX-r.left)*d,(e.clientY-r.top)*d]};
+ cv.onpointerdown=e=>{dn=true;cv.setPointerCapture(e.pointerId);ctx.beginPath();ctx.moveTo(...p(e));ctx.lineTo(...p(e));ctx.stroke()};
+ cv.onpointermove=e=>{if(!dn)return;ctx.lineTo(...p(e));ctx.stroke()};cv.onpointerup=cv.onpointercancel=()=>dn=false;
+ return()=>ctx.clearRect(0,0,cv.width,cv.height)}
+function animate(){anT.forEach(clearTimeout);anT=[];const ps=[...app.querySelectorAll('.an')],sn=[...app.querySelectorAll('.sn')];let t=0;
+ ps.forEach((p,i)=>{const l=p.getTotalLength();p.style.transition='none';p.style.strokeDasharray=l;p.style.strokeDashoffset=l;sn[i].style.opacity=0;const dur=Math.max(700,l*14);
+  anT.push(setTimeout(()=>{sn[i].style.opacity=1;p.getBoundingClientRect();p.style.transition=`stroke-dashoffset ${dur}ms ease-in-out`;p.style.strokeDashoffset=0},t+300));t+=dur+500})}
+function write(){if(S.ph==='letters'){const c=ORD[S.k]||ORD[0],st=STK[c],d=L[c];
+ const starts=st.map(s=>s.match(/M([\d.]+) ([\d.]+)/));
+ app.innerHTML=`<div class="panel"><p class="kicker">Extra für Fortgeschrittene · Schreiben 1/2</p><h2 class="big">Griechisch schreiben</h2>
+<p class="small">Wähle einen Buchstaben. Sieh dir die Strichfolge an (Zahl = Startpunkt), dann fahre mit Finger, Stift oder Maus darüber. Es ist eine gängige Schulschrift – kleine Varianten sind normal.</p>
+<div class="wgrid">${ORD.map((x,i)=>`<button class="gr ${i===S.k?'on':''} ${wdone.has(x)?'done':''}" data-i="${i}" aria-label="${L[x][0]}">${x}</button>`).join('')}</div>
+<div class="wbox"><div><div class="pad"><svg viewBox="0 0 100 110" aria-hidden="true">${lines(100)}<g id="gd">${st.map(s=>`<path class="gd" d="${s}"/>`).join('')}</g>${st.map(s=>`<path class="an" d="${s}"/>`).join('')}${starts.map((m,i)=>`<g class="sn"><circle cx="${m[1]}" cy="${m[2]}" r="4.5"/><text x="${m[1]}" y="${m[2]}">${i+1}</text></g>`).join('')}</svg><canvas id="cv" aria-label="Schreibfläche"></canvas></div></div>
+<div><h3 style="font-size:30px"><span class="gr">${c}</span> · ${d[0]} · ${d[1]}</h3><p>${st.length} ${st.length>1?'Striche':'Strich'}. ${d[2]}.</p>
+<p class="small">Gestrichelt: Oberlänge und Mittellinie; durchgezogen: Grundlinie. ${'βδζθλξ'.includes(c)?'Dieser Buchstabe ragt nach oben.':''}${'βγζημξρςφχψ'.includes(c)?' Er reicht unter die Grundlinie.':''}</p>
+<div class="btns"><button class="ghost" id="re">Strichfolge zeigen</button><button class="ghost" id="cl">Löschen</button><button class="ghost" id="tg">Vorlage aus</button></div>
+<div class="btns"><button class="go" id="nx">Nächster Buchstabe →</button><button class="ghost" id="dk">Zum Diktat →</button></div></div></div></div>`;
+ const clear=pad(document.getElementById('cv'));animate();
+ app.querySelectorAll('.wgrid button').forEach(b=>b.onclick=()=>go({k:+b.dataset.i}));
+ document.getElementById('re').onclick=()=>{clear();animate()};document.getElementById('cl').onclick=clear;
+ document.getElementById('tg').onclick=e=>{const g=document.getElementById('gd'),an=app.querySelectorAll('.an,.sn'),off=g.style.display!=='none';g.style.display=off?'none':'';an.forEach(x=>x.style.visibility=off?'hidden':'');e.target.textContent=off?'Vorlage an':'Vorlage aus'};
+ document.getElementById('nx').onclick=()=>{wdone.add(c);go({k:(S.k+1)%ORD.length})};
+ document.getElementById('dk').onclick=()=>{wdone.add(c);dq=shuf(POOL.filter(p=>!p[0].includes(' '))).slice(0,8);go({ph:'dict',k:0})};return}
+if(!dq.length)dq=shuf(POOL.filter(p=>!p[0].includes(' '))).slice(0,8);
+if(S.k>=dq.length){app.innerHTML=`<div class="panel"><h2 class="big">Diktat geschafft!</h2><p class="lead">Alle Wörter sitzen. Wer mag: die beiden Wahlsprüche aus dem Gedächtnis schreiben – <i>lathe biōsas</i> und <i>kata physin zēn</i>.</p><div class="btns"><button class="go" id="e">Zum Abschluss →</button><button class="ghost" id="b">Noch eine Runde</button></div></div>`;document.getElementById('e').onclick=()=>go({scr:'end'});document.getElementById('b').onclick=()=>{dq=[];go({k:0})};return}
+const w=dq[S.k],rep=dq.indexOf(w)<S.k;
+app.innerHTML=`<div class="panel"><p class="kicker">Extra für Fortgeschrittene · Schreiben 2/2 · Wort ${S.k+1}/${dq.length}${rep?' · Wiederholung':''}</p><h2 class="big">Diktat: <i>${w[1]}</i></h2><p class="lead">„${w[2]}“ – schreibe das Wort in griechischen Kleinbuchstaben. Akzente darfst du weglassen, an das Endsigma ς denken!</p>
+<div class="pad wide"><svg viewBox="0 0 400 110" aria-hidden="true">${lines(400)}</svg><canvas id="cv" aria-label="Schreibfläche"></canvas></div>
+<div class="btns"><button class="ghost" id="cl">Löschen</button><button class="go" id="sh">Lösung zeigen</button></div><div id="so"></div></div>`;
+const clear=pad(document.getElementById('cv'));document.getElementById('cl').onclick=clear;
+document.getElementById('sh').onclick=e=>{e.target.disabled=true;document.getElementById('so').innerHTML=`<p class="sol gr">${w[0]}</p><p>Vergleiche selbst – Buchstabe für Buchstabe:</p><div class="btns"><button class="go" id="ok">Richtig</button><button class="ghost" id="ko">Fehler drin – nochmal später</button></div>`;
+ document.getElementById('ok').onclick=()=>{S.pts+=2;go({k:S.k+1})};document.getElementById('ko').onclick=()=>{dq.push(w);go({k:S.k+1})}}}
+
+function render(){hud();const r={start,station,tempo,bonus,end,write}[S.scr];r();window.scrollTo?.(0,0)}
+
+function start(){app.innerHTML=`<section class="hero"><div class="tondo"><div><span class="gr">λόγος</span><small>logos · Vernunft</small></div></div>
+<div><p class="kicker">Für die Oberstufe · ca. 15 Minuten</p><h2 class="big">24 Buchstaben, zwei Schulen, eine Viertelstunde</h2>
+<p class="lead">Ihr lernt das griechische Alphabet an den Schlüsselwörtern von Stoa und Kepos. Jede Station bringt 3–7 neue Buchstaben – immer nur die, die im nächsten Begriff stecken.</p>
+<ol class="plan">${[['Min 0–12','Sechs Stationen: entdecken, selbst lesen, Blitz-Abfrage'],['Min 12–14','Tempo-Lesen: 90 Sekunden, so viele Begriffe wie möglich'],['Bonus','Großbuchstaben: eine Inschrift entziffern – für alle, die schnell sind'],['Extra','Griechisch schreiben mit Strichfolge und Diktat – für Fortgeschrittene']].map((p,i)=>`<li><button class="jump" data-j="${i}"><b>${p[0]}</b><span>${p[1]}</span></button></li>`).join('')}</ol>
+<button class="go" id="b">Beginnen</button></div></section>`;
+document.getElementById('b').onclick=()=>go({scr:'station',si:0,ph:'learn',k:0,run:true});const J=[{scr:'station',si:0,ph:'learn'},{scr:'tempo',ph:'intro'},{scr:'bonus',ph:'table'},{scr:'write',ph:'letters'}];app.querySelectorAll('.jump').forEach(b=>b.onclick=()=>go({...J[+b.dataset.j],k:0,run:true}))}
+
+function head(){const s=ST[S.si];return`<p class="kicker">Station ${S.si+1} von 6 · ${s.sch}</p>`}
+
+function station(){({learn,read,extra,flash})[S.ph]()}
+
+function learn(){const s=ST[S.si];app.innerHTML=`<div class="panel">${head()}<h2 class="big">Neue Buchstaben</h2>
+<div class="words">${s.w.map(w=>`<div class="wcard"><span class="gr">${w[0]}</span> <span class="small">= ${w[1]}</span><div class="row">${letters(w[0],s.neu)}</div><b>${w[2]}</b><p class="ctx">${w[3]}</p></div>`).join('')}</div>
+<div class="tiles">${s.neu.map(c=>{const d=L[c];return`<div class="tile"><span class="gr">${c}</span><b>${d[0]} · ${d[1]}${d[3]?'<span class="trap">Falle</span>':''}</b><p>${d[2]}</p></div>`}).join('')}</div>
+${s.note?`<p class="note">${s.note}</p>`:''}
+<button class="go" id="b">Jetzt selbst lesen →</button></div>`;document.getElementById('b').onclick=()=>go({ph:'read',k:0,tries:0})}
+
+function read(){const s=ST[S.si],w=s.w[S.k];app.innerHTML=`<div class="panel">${head()}<h2>Lies selbst: Wort ${S.k+1} von 2</h2>
+<p class="small">Tippe die Umschrift ein. Hängst du? Tippe einen Buchstaben an, dann verrät er seinen Laut.</p>
+<div class="row" style="margin:20px 0">${letters(w[0],[],true)}</div>
+<form class="ask" id="f"><input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Umschrift, z. B. logos" aria-label="Umschrift"><button class="go">Prüfen</button></form>
+<p class="fb" id="fb"></p><div id="nx"></div></div>`;
+app.querySelectorAll('button.lt').forEach(b=>b.onclick=()=>b.lastElementChild.textContent=b.dataset.s);
+const inp=document.getElementById('in');inp.focus();
+document.getElementById('f').onsubmit=e=>{e.preventDefault();const fb=document.getElementById('fb');
+ if(norm(inp.value)===norm(w[1])){S.pts+=S.tries?1:2;hud();fb.className='fb ok';fb.innerHTML=`Richtig: ${w[1]} – „${w[2]}“`;done()}
+ else{S.tries++;fb.className='fb no';const f=falseRead(w[0]);fb.textContent=S.tries>=2?`Lösung: ${w[1]} („${w[2]}“)`:(norm(inp.value)===norm(f)?'Achtung, falsche Freunde! Prüfe η, ν, ρ, χ, ω, γ.':'Noch nicht. Tipp einen Buchstaben an.');if(S.tries>=2)done()}};
+function done(){inp.disabled=true;app.querySelectorAll('button.lt').forEach(b=>b.lastElementChild.textContent=b.dataset.s);const nx=document.getElementById('nx');nx.innerHTML='<button class="go" id="n">Weiter →</button>';const n=document.getElementById('n');n.focus();n.onclick=()=>S.k<1?go({k:S.k+1,tries:0}):go({ph:s.x.length?'extra':'flash',k:0})}}
+
+function opts(correct,wrongs,onDone,fmt=x=>x){const o=shuf([correct,...[...new Set(wrongs)].filter(x=>x!==correct).slice(0,3)]);
+ return{html:`<div class="opts">${o.map((x,i)=>`<button class="opt" data-v="${x}"><kbd>${i+1}</kbd>${fmt(x)}</button>`).join('')}</div>`,bind(){app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(app.querySelector('.opt.right'))return;const ok=b.dataset.v===correct;b.classList.add(ok?'right':'wrong');if(!ok){const t=app.querySelector('.tondo');t?.classList.remove('blink');void t?.offsetWidth;t?.classList.add('blink')}app.querySelector(`.opt[data-v="${CSS.escape(correct)}"]`).classList.add('right');onDone(ok)})}}}
+function wrongWords(item,pool){return[falseRead(item[0]),...shuf(pool.filter(p=>p[1]!==item[1])).sort((a,b)=>Math.abs(a[1].length-item[1].length)-Math.abs(b[1].length-item[1].length)).map(p=>p[1])]}
+
+function extra(){const s=ST[S.si],w=s.x[S.k];const pool=POOL.filter(p=>ST.indexOf(ST.find(t=>t.w.includes(p)||t.x.includes(p)))<=S.si);
+const q=opts(w[1],wrongWords(w,pool),ok=>{if(ok){S.pts++;hud()}document.getElementById('fb').innerHTML=`<span class="${ok?'ok':'no'}">${w[1]} = „${w[2]}“</span>`;const n=document.getElementById('n');n.hidden=false;n.focus()});
+app.innerHTML=`<div class="panel">${head()}<h2>Gleich weiterlesen</h2><p class="small">Nur Buchstaben, die du schon kennst. Welche Umschrift stimmt? (Tasten 1–4)</p>
+<div class="tondo" style="max-width:300px;margin:24px auto 30px"><span class="gr" style="font-size:${w[0].length>9?36:56}px">${w[0]}</span></div>${q.html}<p class="fb" id="fb"></p><button class="go" id="n" hidden>Weiter →</button></div>`;q.bind();
+document.getElementById('n').onclick=()=>S.k<s.x.length-1?go({k:S.k+1}):go({ph:'flash',k:0})}
+
+let fl=[];
+function flash(){const s=ST[S.si];if(S.k===0){const all=learned(S.si).filter(c=>c!=='ς');fl=shuf([...s.neu.filter(c=>c!=='ς'),...shuf(all)]).filter((c,i,a)=>a.indexOf(c)===i).slice(0,6)}
+const c=fl[S.k],d=L[c];const others=learned(S.si).map(x=>L[x][1]);
+const rep=S.k>=fl.indexOf(c)&&fl.indexOf(c)<S.k;
+const q=opts(d[1],[...(FF[c]?[FF[c]]:[]),...shuf(others)],ok=>{if(ok){S.pts++;hud()}else fl.push(c);document.getElementById('fb').innerHTML=`<span class="${ok?'ok':'no'}">${c} = ${d[0]}, gesprochen ${d[1]}${d[3]&&!ok?' – '+d[2]:''}${ok?'':' · kommt gleich noch einmal'}</span>`;setTimeout(()=>S.k<fl.length-1?go({k:S.k+1}):next(),ok?650:2000)});
+app.innerHTML=`<div class="panel">${head()}<h2>Blitz-Abfrage ${S.k+1}/${fl.length}${rep?' · Wiederholung':''}</h2><p class="small">Welcher Laut? So schnell wie möglich – Tasten 1–4. Falsche Buchstaben kommen am Ende noch einmal, bis sie sitzen.</p>
+<div class="tondo" style="max-width:260px;margin:24px auto 30px"><span class="gr flash">${c}</span></div>${q.html}<p class="fb" id="fb"></p></div>`;q.bind()}
+function next(){S.si<5?go({si:S.si+1,ph:'learn',k:0}):go({scr:'tempo',ph:'intro'})}
+
+let tt=null,cur=null,tr=0,tw=0,tleft=90;
+function tempo(){if(S.ph==='intro'){app.innerHTML=`<div class="panel"><p class="kicker">Alle 24 Buchstaben gelernt</p><h2 class="big">Tempo-Lesen</h2><p class="lead">90 Sekunden. Begriffe aus Stoa und Kepos erscheinen – wähle die richtige Umschrift. Vorsicht: Eine Antwort ist immer die „Falle“, die griechische Buchstaben wie lateinische liest.</p>${S.best?`<p>Bisheriger Rekord auf diesem Gerät: <b>${S.best}</b></p>`:''}<button class="go" id="b">Los!</button></div>`;document.getElementById('b').onclick=()=>{tr=tw=0;tleft=90;go({ph:'run'});tt=setInterval(()=>{tleft--;const b=document.getElementById('tb');if(b)b.style.width=(tleft/90*100)+'%';const t=document.getElementById('tl');if(t)t.textContent=tleft;if(tleft<=0){clearInterval(tt);go({ph:'done'})}},1000)};return}
+if(S.ph==='done'){S.pts+=tr;if(tr>S.best){S.best=tr;try{localStorage.setItem('alph-best',tr)}catch(e){}}hud();
+app.innerHTML=`<div class="panel"><h2 class="big">Zeit!</h2><div class="stat"><div><b>${tr}</b>richtig</div><div><b>${tw}</b>falsch</div><div><b>${S.best}</b>Rekord</div></div><p class="lead">${tr>=15?'Stark – du liest schon flüssig. Weiter zur Inschrift!':'Gut! Wer noch Zeit hat: einmal wiederholen oder die Großbuchstaben probieren.'}</p><div class="ask"><button class="go" id="b">Bonus: Großbuchstaben →</button><button class="ghost" id="w">Extra: Schreiben</button><button class="ghost" id="r">Tempo-Lesen wiederholen</button><button class="ghost" id="e">Kurs beenden</button></div></div>`;
+document.getElementById('b').onclick=()=>go({scr:'bonus',ph:'table',k:0});document.getElementById('r').onclick=()=>go({ph:'intro'});document.getElementById('w').onclick=()=>go({scr:'write',ph:'letters',k:0});document.getElementById('e').onclick=()=>go({scr:'end'});return}
+let w;do{w=pick(POOL)}while(w===cur);cur=w;
+const q=opts(w[1],wrongWords(w,POOL),ok=>{ok?tr++:tw++;setTimeout(()=>{if(tleft>0)render()},ok?250:1100)});
+app.innerHTML=`<div class="panel"><p class="kicker">Tempo-Lesen · noch <span id="tl">${tleft}</span> s · ${tr} richtig</p><div class="bar"><i id="tb" style="width:${tleft/90*100}%"></i></div>
+<div class="tondo" style="max-width:280px;margin:26px auto 30px"><span class="gr" style="font-size:${w[0].length>9?34:54}px">${w[0]}</span></div>${q.html}</div>`;q.bind()}
+
+function bonus(){if(S.ph==='table'){const neuF='ΓΔΘΛΞΠΣΦΨΩ',trap='ΗΡΧΥ';const ls=Object.keys(L).filter(c=>c!=='ς');
+app.innerHTML=`<div class="panel"><p class="kicker">Bonus · für alle, die schnell sind</p><h2 class="big">Großbuchstaben</h2><p class="lead">Viele kennst du schon aus dem Lateinischen. <span style="color:var(--acc)">Orange umrandet</span>: ganz neue Formen. <span style="color:var(--bad)">Rot umrandet</span>: Fallen – Η ist ē, Ρ ist r, Χ ist ch, Υ ist y.</p>
+<div class="caps">${ls.map(c=>{const u=c.toUpperCase();return`<div class="${neuF.includes(u)?'n':trap.includes(u)?'f':''}"><span class="gr">${u} ${c}</span><small>${L[c][1]}</small></div>`}).join('')}</div>
+<p class="note">Antike Inschriften kennen nur Großbuchstaben – ohne Akzente und meist ohne Wortabstände. Diogenes von Oinoanda ließ im 2. Jh. n. Chr. Epikurs Lehre auf eine riesige Steinmauer meißeln.</p>
+<button class="go" id="b">Inschriften entziffern →</button></div>`;document.getElementById('b').onclick=()=>go({ph:'q',k:0});return}
+const w=CAPS[S.k];const q=opts(w[1],[falseRead(w[0]),...shuf(CAPS.filter(c=>c!==w)).map(c=>c[1])],ok=>{if(ok){S.pts+=2;hud()}document.getElementById('fb').innerHTML=`<span class="${ok?'ok':'no'}">${w[1]} – ${w[2]}</span>`;const n=document.getElementById('n');n.hidden=false;n.focus()});
+app.innerHTML=`<div class="panel"><p class="kicker">Inschrift ${S.k+1} von ${CAPS.length}</p><h2>Was steht auf dem Stein?</h2><div class="stone gr">${w[0]}</div>${q.html}<p class="fb" id="fb"></p><button class="go" id="n" hidden>Weiter →</button></div>`;q.bind();
+document.getElementById('n').onclick=()=>S.k<CAPS.length-1?go({k:S.k+1}):go({scr:'end'})}
+
+function end(){S.run=false;const s=S.el|0;app.innerHTML=`<section class="hero"><div class="tondo"><div><span class="gr">ἀταραξία</span><small>Geschafft – mit Seelenruhe.</small></div></div>
+<div><h2 class="big">Τέλος – Ende!</h2><div class="stat"><div><b>${S.pts}</b>Punkte</div><div><b>${s/60|0}:${String(s%60).padStart(2,'0')}</b>Minuten</div><div><b>24</b>Buchstaben</div></div>
+<p class="lead">Die sieben Fallen zum Merken: <span class="gr">η</span> = ē, <span class="gr">ν</span> = n, <span class="gr">ρ</span> = r, <span class="gr">χ</span> = ch, <span class="gr">ω</span> = ō, <span class="gr">γ</span> = g, <span class="gr">υ</span> = y.</p>
+<p class="lead">Zum Abschluss: <span class="gr">λάθε βιώσας</span> oder <span class="gr">κατὰ φύσιν ζῆν</span> – welcher Wahlspruch passt besser zu dir?</p>
+<div class="btns"><button class="go" id="w">Extra: Griechisch schreiben</button><button class="ghost" id="b" style="color:var(--ink);border-color:var(--ink)">Von vorn beginnen</button></div></div></section>`;document.getElementById('w').onclick=()=>go({scr:'write',ph:'letters',k:0,run:true});document.getElementById('b').onclick=()=>{S={...S,scr:'start',si:0,ph:'learn',k:0,pts:0,el:0,run:false};render()}}
+
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const n=+e.key;if(n>=1&&n<=4){const b=app.querySelectorAll('.opt')[n-1];b?.click()}});
+const startUp=d=>{if(d&&d.scr&&d.scr!=='tempo'){Object.assign(S,d);if(S.ph==='flash')S.k=0}render()};
+window.claude?.hot?.snapshot?.(()=>({scr:S.scr,si:S.si,ph:S.ph,k:S.k,pts:S.pts,el:S.el,run:S.run}));
+window.claude?.hot?.ready?window.claude.hot.ready(startUp):startUp(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
