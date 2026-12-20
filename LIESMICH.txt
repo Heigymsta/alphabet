@@ -1,0 +1,16 @@
+Ἀλφάβητος – Griechisch lesen mit Stoa und Kepos (Web-App)
+
+Online stellen (z. B. GitHub Pages):
+1. Neues Repository anlegen, ALLE Dateien dieses Ordners hochladen.
+2. Settings → Pages → Branch "main", Ordner "/ (root)" → Save.
+3. Nach ca. 1 Minute ist die App unter https://<name>.github.io/<repo>/ erreichbar.
+
+Installieren (Schüler):
+- Android/Chrome: Menü ⋮ → "App installieren" bzw. "Zum Startbildschirm hinzufügen".
+- iPhone/iPad (Safari): Teilen-Symbol → "Zum Home-Bildschirm".
+- Windows/Mac (Chrome/Edge): Install-Symbol rechts in der Adressleiste.
+
+Nach dem ersten Öffnen funktioniert die App auch offline.
+Wichtig: Die App braucht https (GitHub Pages hat das) – als lokale Datei
+per Doppelklick läuft sie zwar, ist dann aber nicht installierbar.
+Bei Änderungen an index.html in sw.js die Versionsnummer (alphabetos-v1 → v2) erhöhen.

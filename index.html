@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Griechisch lesen mit Stoa und Kepos</title>
 <meta name="claude:search" content="Interaktiver 15-Minuten-Kurs, in dem Oberstufenschüler das griechische Alphabet (Kleinbuchstaben, als Bonus Großbuchstaben) mit Begriffen aus Stoa und Kepos lesen lernen. In sechs Stationen werden Buchstaben eingeführt, Wörter wie λόγος, κῆπος oder ἀταραξία transkribiert und Buchstaben im Blitzquiz abgefragt, danach folgen ein Tempo-Lesen und eine Inschriften-Runde. Gestaltet im Stil rotfiguriger Vasenmalerei mit Mäanderbändern.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#c45f2c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ἀλφάβητος">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=Noto+Serif:wght@400;700&family=Marcellus&family=Alegreya+Sans:wght@400;700&display=swap" rel="stylesheet">
@@ -286,5 +294,6 @@ window.claude?.hot?.snapshot?.(()=>({scr:S.scr,si:S.si,ph:S.ph,k:S.k,pts:S.pts,e
 window.claude?.hot?.ready?window.claude.hot.ready(startUp):startUp(window.claude?.hot?.data??{});
 }
 </script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body>
 </html>
