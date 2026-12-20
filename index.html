@@ -36,11 +36,12 @@ header{max-width:1240px;margin:auto;padding:18px 16px 10px;display:flex;flex-wra
 header h1{font-size:clamp(22px,3.4vw,32px);margin:0}
 .meta{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-weight:700}
 #clock{font-variant-numeric:tabular-nums}
+.home{background:var(--ink);color:var(--bg);font-weight:700;min-height:40px;padding:.3em .9em}
 .dots{display:flex;gap:6px}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);display:block}.dots i.on{background:var(--ink)}
 </style>
 <header>
   <h1><span class="gr">Ἀλφάβητος</span> · Lesen mit Stoa &amp; Kepos</h1>
-  <div class="meta"><span>⏳ <span id="clock">0:00</span> / ca. 15:00</span><span id="pts">0 Punkte</span><span class="dots" id="dots"></span></div>
+  <div class="meta"><button id="home" class="home" hidden>⌂ Zum Start</button><span>⏳ <span id="clock">0:00</span> / ca. 15:00</span><span id="pts">0 Punkte</span><span class="dots" id="dots"></span></div>
 </header>
 <div class="meander"></div>
 
@@ -146,7 +147,7 @@ try{S.best=+localStorage.getItem('alph-best')||0}catch(e){}
 let last=Date.now();
 setInterval(()=>{const n=Date.now();if(S.run)S.el+=(n-last)/1000;last=n;const s=S.el|0;document.getElementById('clock').textContent=(s/60|0)+':'+String(s%60).padStart(2,'0')},500);
 
-function hud(){document.getElementById('pts').textContent=S.pts+' Punkte';const steps=['s0','s1','s2','s3','s4','s5','tempo','bonus'];const cur=S.scr==='station'?S.si:S.scr==='tempo'?6:S.scr==='bonus'?7:S.scr==='end'||S.scr==='write'?8:-1;document.getElementById('dots').innerHTML=steps.map((_,i)=>`<i class="${i<cur?'on':''}" title="${i<6?'Station '+(i+1):i==6?'Tempo-Lesen':'Bonus'}"></i>`).join('')}
+function hud(){document.getElementById('home').hidden=S.scr==='start';document.getElementById('pts').textContent=S.pts+' Punkte';const steps=['s0','s1','s2','s3','s4','s5','tempo','bonus'];const cur=S.scr==='station'?S.si:S.scr==='tempo'?6:S.scr==='bonus'?7:S.scr==='end'||S.scr==='write'?8:-1;document.getElementById('dots').innerHTML=steps.map((_,i)=>`<i class="${i<cur?'on':''}" title="${i<6?'Station '+(i+1):i==6?'Tempo-Lesen':'Bonus'}"></i>`).join('')}
 function go(o){Object.assign(S,o);render()}
 const letters=(w,neu,hide)=>[...w].map(c=>{const b=base(c);if(c===' ')return'<span style="width:14px"></span>';const d=L[b];if(!d)return'';return hide?`<button class="lt" data-s="${d[1]}"><span class="gr">${c}</span><span></span></button>`:`<div class="lt ${neu.includes(b)?'new':''}"><span class="gr">${c}</span><span>${d[1]}</span></div>`}).join('');
 
@@ -288,6 +289,7 @@ function end(){S.run=false;const s=S.el|0;app.innerHTML=`<section class="hero"><
 <p class="lead">Zum Abschluss: <span class="gr">λάθε βιώσας</span> oder <span class="gr">κατὰ φύσιν ζῆν</span> – welcher Wahlspruch passt besser zu dir?</p>
 <div class="btns"><button class="go" id="w">Extra: Griechisch schreiben</button><button class="ghost" id="b" style="color:var(--ink);border-color:var(--ink)">Von vorn beginnen</button></div></div></section>`;document.getElementById('w').onclick=()=>go({scr:'write',ph:'letters',k:0,run:true});document.getElementById('b').onclick=()=>{S={...S,scr:'start',si:0,ph:'learn',k:0,pts:0,el:0,run:false};render()}}
 
+document.getElementById('home').onclick=()=>{clearInterval(tt);anT.forEach(clearTimeout);go({scr:'start',ph:'learn',k:0,run:false})};
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const n=+e.key;if(n>=1&&n<=4){const b=app.querySelectorAll('.opt')[n-1];b?.click()}});
 const startUp=d=>{if(d&&d.scr&&d.scr!=='tempo'){Object.assign(S,d);if(S.ph==='flash')S.k=0}render()};
 window.claude?.hot?.snapshot?.(()=>({scr:S.scr,si:S.si,ph:S.ph,k:S.k,pts:S.pts,el:S.el,run:S.run}));

@@ -13,4 +13,4 @@ Installieren (Schüler):
 Nach dem ersten Öffnen funktioniert die App auch offline.
 Wichtig: Die App braucht https (GitHub Pages hat das) – als lokale Datei
 per Doppelklick läuft sie zwar, ist dann aber nicht installierbar.
-Bei Änderungen an index.html in sw.js die Versionsnummer (alphabetos-v1 → v2) erhöhen.
+Bei Änderungen an index.html in sw.js die Versionsnummer (z. B. alphabetos-v2 → v3) erhöhen.
