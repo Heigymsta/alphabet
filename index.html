@@ -296,6 +296,28 @@ window.claude?.hot?.snapshot?.(()=>({scr:S.scr,si:S.si,ph:S.ph,k:S.k,pts:S.pts,e
 window.claude?.hot?.ready?window.claude.hot.ready(startUp):startUp(window.claude?.hot?.data??{});
 }
 </script>
+<style>
+#inst{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:50;max-width:560px;margin:auto;background:#150e0a;color:#f1e2cc;border:2px solid #ec8f55;border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;box-shadow:0 8px 30px #0006}
+#inst[hidden]{display:none}#inst img{width:44px;height:44px;border-radius:10px}#inst p{margin:0;flex:1 1 200px;font-size:16px;line-height:1.35}
+#inst .ia{background:#ec8f55;color:#150e0a;font-weight:700}#inst .ix{background:transparent;color:#f1e2cc;border:2px solid #7a6352}
+</style>
+<div id="inst" hidden role="dialog" aria-label="App installieren"><img src="icon-192.png" alt=""><p id="instTxt"><b>Als Web-App installieren?</b><br>Dann startet der Kurs wie eine App – auch offline.</p><button class="ia" id="instYes">Installieren</button><button class="ix" id="instNo">Später</button></div>
+<script>
+{
+const box=document.getElementById('inst'),txt=document.getElementById('instTxt'),yes=document.getElementById('instYes'),no=document.getElementById('instNo');
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let later=false;try{later=Date.now()-(+localStorage.getItem('alph-inst-later')||0)<3*864e5}catch(e){}
+let ev=null;
+if(!standalone&&!later){
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;box.hidden=false});
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(ios){txt.innerHTML='<b>Als Web-App installieren:</b><br>Tippe unten auf <b>Teilen</b> (□↑) und dann auf <b>„Zum Home-Bildschirm“</b>.';yes.hidden=true;no.textContent='OK';setTimeout(()=>box.hidden=false,1500)}
+}
+yes.onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;box.hidden=true};
+no.onclick=()=>{box.hidden=true;try{localStorage.setItem('alph-inst-later',Date.now())}catch(e){}};
+addEventListener('appinstalled',()=>box.hidden=true);
+}
+</script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body>
 </html>
