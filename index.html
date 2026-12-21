@@ -177,7 +177,7 @@ const STK={
 'χ':['M32 45C38 45 42 50 48 62L62 98C64 100 68 100 70 98','M68 45L32 100'],
 'ψ':['M30 48C34 45 38 48 38 56C38 70 44 77 50 77C58 77 66 68 68 45','M52 15L48 100'],
 'ω':['M40 46C32 52 30 70 38 76C44 80 50 72 50 62C50 72 56 80 62 76C70 70 68 52 60 46']};
-const ORD=learned(5);
+const ORD_L=learned(5),ORD_A=Object.keys(L);let ORD=ORD_L;
 const lines=w=>`<line class="ln" x1="0" x2="${w}" y1="15" y2="15"/><line class="ln" x1="0" x2="${w}" y1="45" y2="45"/><line class="ln b" x1="0" x2="${w}" y1="76" y2="76"/><line class="ln" x1="0" x2="${w}" y1="100" y2="100"/>`;
 let wdone=new Set(),dq=[],anT=[];
 function pad(cv){const ctx=cv.getContext('2d');let dn=false;const fit=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;ctx.lineWidth=Math.max(3,r.width/70)*d;ctx.lineCap=ctx.lineJoin='round';ctx.strokeStyle='#f1e2cc'};fit();
@@ -188,10 +188,11 @@ function pad(cv){const ctx=cv.getContext('2d');let dn=false;const fit=()=>{const
 function animate(){anT.forEach(clearTimeout);anT=[];const ps=[...app.querySelectorAll('.an')],sn=[...app.querySelectorAll('.sn')];let t=0;
  ps.forEach((p,i)=>{const l=p.getTotalLength();p.style.transition='none';p.style.strokeDasharray=l;p.style.strokeDashoffset=l;sn[i].style.opacity=0;const dur=Math.max(700,l*14);
   anT.push(setTimeout(()=>{sn[i].style.opacity=1;p.getBoundingClientRect();p.style.transition=`stroke-dashoffset ${dur}ms ease-in-out`;p.style.strokeDashoffset=0},t+300));t+=dur+500})}
-function write(){if(S.ph==='letters'){const c=ORD[S.k]||ORD[0],st=STK[c],d=L[c];
+function write(){ORD=S.abc?ORD_A:ORD_L;if(S.ph==='letters'){const c=ORD[S.k]||ORD[0],st=STK[c],d=L[c];
  const starts=st.map(s=>s.match(/M([\d.]+) ([\d.]+)/));
  app.innerHTML=`<div class="panel"><p class="kicker">Extra für Fortgeschrittene · Schreiben 1/2</p><h2 class="big">Griechisch schreiben</h2>
 <p class="small">Wähle einen Buchstaben. Sieh dir die Strichfolge an (Zahl = Startpunkt), dann fahre mit Finger, Stift oder Maus darüber. Es ist eine gängige Schulschrift – kleine Varianten sind normal.</p>
+<div class="btns" role="group" aria-label="Reihenfolge"><button class="${S.abc?'ghost':'go'}" id="oL" aria-pressed="${!S.abc}">Lernreihenfolge</button><button class="${S.abc?'go':'ghost'}" id="oA" aria-pressed="${!!S.abc}">Alphabet α–ω</button></div>
 <div class="wgrid">${ORD.map((x,i)=>`<button class="gr ${i===S.k?'on':''} ${wdone.has(x)?'done':''}" data-i="${i}" aria-label="${L[x][0]}">${x}</button>`).join('')}</div>
 <div class="wbox"><div><div class="pad"><svg viewBox="0 0 100 110" aria-hidden="true">${lines(100)}<g id="gd">${st.map(s=>`<path class="gd" d="${s}"/>`).join('')}</g>${st.map(s=>`<path class="an" d="${s}"/>`).join('')}${starts.map((m,i)=>`<g class="sn"><circle cx="${m[1]}" cy="${m[2]}" r="4.5"/><text x="${m[1]}" y="${m[2]}">${i+1}</text></g>`).join('')}</svg><canvas id="cv" aria-label="Schreibfläche"></canvas></div></div>
 <div><h3 style="font-size:30px"><span class="gr">${c}</span> · ${d[0]} · ${d[1]}</h3><p>${st.length} ${st.length>1?'Striche':'Strich'}. ${d[2]}.</p>
@@ -200,6 +201,7 @@ function write(){if(S.ph==='letters'){const c=ORD[S.k]||ORD[0],st=STK[c],d=L[c];
 <div class="btns"><button class="go" id="nx">Nächster Buchstabe →</button><button class="ghost" id="dk">Zum Diktat →</button></div></div></div></div>`;
  const clear=pad(document.getElementById('cv'));animate();
  app.querySelectorAll('.wgrid button').forEach(b=>b.onclick=()=>go({k:+b.dataset.i}));
+ const sw=a=>{if(!!S.abc===a)return;const n=a?ORD_A:ORD_L;go({abc:a,k:n.indexOf(c)})};document.getElementById('oL').onclick=()=>sw(false);document.getElementById('oA').onclick=()=>sw(true);
  document.getElementById('re').onclick=()=>{clear();animate()};document.getElementById('cl').onclick=clear;
  document.getElementById('tg').onclick=e=>{const g=document.getElementById('gd'),an=app.querySelectorAll('.an,.sn'),off=g.style.display!=='none';g.style.display=off?'none':'';an.forEach(x=>x.style.visibility=off?'hidden':'');e.target.textContent=off?'Vorlage an':'Vorlage aus'};
  document.getElementById('nx').onclick=()=>{wdone.add(c);go({k:(S.k+1)%ORD.length})};
@@ -292,7 +294,7 @@ function end(){S.run=false;const s=S.el|0;app.innerHTML=`<section class="hero"><
 document.getElementById('home').onclick=()=>{clearInterval(tt);anT.forEach(clearTimeout);go({scr:'start',ph:'learn',k:0,run:false})};
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const n=+e.key;if(n>=1&&n<=4){const b=app.querySelectorAll('.opt')[n-1];b?.click()}});
 const startUp=d=>{if(d&&d.scr&&d.scr!=='tempo'){Object.assign(S,d);if(S.ph==='flash')S.k=0}render()};
-window.claude?.hot?.snapshot?.(()=>({scr:S.scr,si:S.si,ph:S.ph,k:S.k,pts:S.pts,el:S.el,run:S.run}));
+window.claude?.hot?.snapshot?.(()=>({abc:S.abc,scr:S.scr,si:S.si,ph:S.ph,k:S.k,pts:S.pts,el:S.el,run:S.run}));
 window.claude?.hot?.ready?window.claude.hot.ready(startUp):startUp(window.claude?.hot?.data??{});
 }
 </script>
