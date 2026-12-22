@@ -147,7 +147,7 @@ try{S.best=+localStorage.getItem('alph-best')||0}catch(e){}
 let last=Date.now();
 setInterval(()=>{const n=Date.now();if(S.run)S.el+=(n-last)/1000;last=n;const s=S.el|0;document.getElementById('clock').textContent=(s/60|0)+':'+String(s%60).padStart(2,'0')},500);
 
-function hud(){document.getElementById('home').hidden=S.scr==='start';document.getElementById('pts').textContent=S.pts+' Punkte';const steps=['s0','s1','s2','s3','s4','s5','tempo','bonus'];const cur=S.scr==='station'?S.si:S.scr==='tempo'?6:S.scr==='bonus'?7:S.scr==='end'||S.scr==='write'?8:-1;document.getElementById('dots').innerHTML=steps.map((_,i)=>`<i class="${i<cur?'on':''}" title="${i<6?'Station '+(i+1):i==6?'Tempo-Lesen':'Bonus'}"></i>`).join('')}
+function hud(){document.getElementById('home').hidden=S.scr==='start';document.getElementById('pts').textContent=S.pts+' Punkte';const steps=['s0','s1','s2','s3','s4','s5','quiz','tempo','bonus'];const cur=S.scr==='station'?S.si:S.scr==='quiz'?6:S.scr==='tempo'?7:S.scr==='bonus'?8:S.scr==='end'||S.scr==='write'?9:-1;document.getElementById('dots').innerHTML=steps.map((_,i)=>`<i class="${i<cur?'on':''}" title="${i<6?'Station '+(i+1):['Test','Tempo-Lesen','Bonus'][i-6]}"></i>`).join('')}
 function go(o){Object.assign(S,o);render()}
 const letters=(w,neu,hide)=>[...w].map(c=>{const b=base(c);if(c===' ')return'<span style="width:14px"></span>';const d=L[b];if(!d)return'';return hide?`<button class="lt" data-s="${d[1]}"><span class="gr">${c}</span><span></span></button>`:`<div class="lt ${neu.includes(b)?'new':''}"><span class="gr">${c}</span><span>${d[1]}</span></div>`}).join('');
 
@@ -216,14 +216,14 @@ const clear=pad(document.getElementById('cv'));document.getElementById('cl').onc
 document.getElementById('sh').onclick=e=>{e.target.disabled=true;document.getElementById('so').innerHTML=`<p class="sol gr">${w[0]}</p><p>Vergleiche selbst – Buchstabe für Buchstabe:</p><div class="btns"><button class="go" id="ok">Richtig</button><button class="ghost" id="ko">Fehler drin – nochmal später</button></div>`;
  document.getElementById('ok').onclick=()=>{S.pts+=2;go({k:S.k+1})};document.getElementById('ko').onclick=()=>{dq.push(w);go({k:S.k+1})}}}
 
-function render(){hud();const r={start,station,tempo,bonus,end,write}[S.scr];r();window.scrollTo?.(0,0)}
+function render(){hud();const r={start,station,quiz,tempo,bonus,end,write}[S.scr];r();window.scrollTo?.(0,0)}
 
 function start(){app.innerHTML=`<section class="hero"><div class="tondo"><div><span class="gr">λόγος</span><small>logos · Vernunft</small></div></div>
 <div><p class="kicker">Für die Oberstufe · ca. 15 Minuten</p><h2 class="big">24 Buchstaben, zwei Schulen, eine Viertelstunde</h2>
 <p class="lead">Ihr lernt das griechische Alphabet an den Schlüsselwörtern von Stoa und Kepos. Jede Station bringt 3–7 neue Buchstaben – immer nur die, die im nächsten Begriff stecken.</p>
-<ol class="plan">${[['Min 0–12','Sechs Stationen: entdecken, selbst lesen, Blitz-Abfrage'],['Min 12–14','Tempo-Lesen: 90 Sekunden, so viele Begriffe wie möglich'],['Bonus','Großbuchstaben: eine Inschrift entziffern – für alle, die schnell sind'],['Extra','Griechisch schreiben mit Strichfolge und Diktat – für Fortgeschrittene']].map((p,i)=>`<li><button class="jump" data-j="${i}"><b>${p[0]}</b><span>${p[1]}</span></button></li>`).join('')}</ol>
+<ol class="plan">${[['Min 0–10','Sechs Stationen: entdecken, selbst lesen, Blitz-Abfrage'],['Min 10–13','Test: zwölf unbekannte Begriffe aus Stoa und Kepos – lesen und zuordnen'],['Min 13–15','Tempo-Lesen: 90 Sekunden, so viele Begriffe wie möglich'],['Bonus','Großbuchstaben: eine Inschrift entziffern – für alle, die schnell sind'],['Extra','Griechisch schreiben mit Strichfolge und Diktat – für Fortgeschrittene']].map((p,i)=>`<li><button class="jump" data-j="${i}"><b>${p[0]}</b><span>${p[1]}</span></button></li>`).join('')}</ol>
 <button class="go" id="b">Beginnen</button></div></section>`;
-document.getElementById('b').onclick=()=>go({scr:'station',si:0,ph:'learn',k:0,run:true});const J=[{scr:'station',si:0,ph:'learn'},{scr:'tempo',ph:'intro'},{scr:'bonus',ph:'table'},{scr:'write',ph:'letters'}];app.querySelectorAll('.jump').forEach(b=>b.onclick=()=>go({...J[+b.dataset.j],k:0,run:true}))}
+document.getElementById('b').onclick=()=>go({scr:'station',si:0,ph:'learn',k:0,run:true});const J=[{scr:'station',si:0,ph:'learn'},{scr:'quiz',ph:'q'},{scr:'tempo',ph:'intro'},{scr:'bonus',ph:'table'},{scr:'write',ph:'letters'}];app.querySelectorAll('.jump').forEach(b=>b.onclick=()=>go({...J[+b.dataset.j],k:0,run:true}))}
 
 function head(){const s=ST[S.si];return`<p class="kicker">Station ${S.si+1} von 6 · ${s.sch}</p>`}
 
@@ -249,11 +249,11 @@ function done(){inp.disabled=true;app.querySelectorAll('button.lt').forEach(b=>b
 
 function opts(correct,wrongs,onDone,fmt=x=>x){const o=shuf([correct,...[...new Set(wrongs)].filter(x=>x!==correct).slice(0,3)]);
  return{html:`<div class="opts">${o.map((x,i)=>`<button class="opt" data-v="${x}"><kbd>${i+1}</kbd>${fmt(x)}</button>`).join('')}</div>`,bind(){app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(app.querySelector('.opt.right'))return;const ok=b.dataset.v===correct;b.classList.add(ok?'right':'wrong');if(!ok){const t=app.querySelector('.tondo');t?.classList.remove('blink');void t?.offsetWidth;t?.classList.add('blink')}app.querySelector(`.opt[data-v="${CSS.escape(correct)}"]`).classList.add('right');onDone(ok)})}}}
-function wrongWords(item,pool){return[falseRead(item[0]),...shuf(pool.filter(p=>p[1]!==item[1])).sort((a,b)=>Math.abs(a[1].length-item[1].length)-Math.abs(b[1].length-item[1].length)).map(p=>p[1])]}
+function wrongWords(item,pool){return[falseRead(item[0]),...shuf(pool.filter(p=>p[1]!==item[1])).sort((a,b)=>Math.abs(a[1].length-item[1].length)-Math.abs(b[1].length-item[1].length)).map(p=>p[1])].filter(x=>norm(x)!==norm(item[1]))}
 
 function extra(){const s=ST[S.si],w=s.x[S.k];const pool=POOL.filter(p=>ST.indexOf(ST.find(t=>t.w.includes(p)||t.x.includes(p)))<=S.si);
-const q=opts(w[1],wrongWords(w,pool),ok=>{if(ok){S.pts++;hud()}document.getElementById('fb').innerHTML=`<span class="${ok?'ok':'no'}">${w[1]} = „${w[2]}“</span>`;const n=document.getElementById('n');n.hidden=false;n.focus()});
-app.innerHTML=`<div class="panel">${head()}<h2>Gleich weiterlesen</h2><p class="small">Nur Buchstaben, die du schon kennst. Welche Umschrift stimmt? (Tasten 1–4)</p>
+const q=opts(w[1],wrongWords(w,pool),ok=>{if(ok){S.pts++;hud()}document.getElementById('fb').innerHTML=`<span class="${ok?'ok':'no'}">${w[1]} = „${w[2]}“</span>${w[3]?`<span class="ctx" style="display:block;font-weight:400;margin-top:6px;max-width:62ch">${w[3]}</span>`:''}`;const n=document.getElementById('n');n.hidden=false;n.focus()});
+app.innerHTML=`<div class="panel">${head()}<h2>${s.test?'Test: unbekannte Wörter der Stoa':'Gleich weiterlesen'}</h2><p class="small">${s.test?'Diese Wörter hast du noch nie gesehen – aber du kannst sie lesen! ':''}Nur Buchstaben, die du schon kennst. Welche Umschrift stimmt? (Tasten 1–4)</p>
 <div class="tondo" style="max-width:300px;margin:24px auto 30px"><span class="gr" style="font-size:${w[0].length>9?36:56}px">${w[0]}</span></div>${q.html}<p class="fb" id="fb"></p><button class="go" id="n" hidden>Weiter →</button></div>`;q.bind();
 document.getElementById('n').onclick=()=>S.k<s.x.length-1?go({k:S.k+1}):go({ph:'flash',k:0})}
 
@@ -264,7 +264,31 @@ const rep=S.k>=fl.indexOf(c)&&fl.indexOf(c)<S.k;
 const q=opts(d[1],[...(FF[c]?[FF[c]]:[]),...shuf(others)],ok=>{if(ok){S.pts++;hud()}else fl.push(c);document.getElementById('fb').innerHTML=`<span class="${ok?'ok':'no'}">${c} = ${d[0]}, gesprochen ${d[1]}${d[3]&&!ok?' – '+d[2]:''}${ok?'':' · kommt gleich noch einmal'}</span>`;setTimeout(()=>S.k<fl.length-1?go({k:S.k+1}):next(),ok?650:2000)});
 app.innerHTML=`<div class="panel">${head()}<h2>Blitz-Abfrage ${S.k+1}/${fl.length}${rep?' · Wiederholung':''}</h2><p class="small">Welcher Laut? So schnell wie möglich – Tasten 1–4. Falsche Buchstaben kommen am Ende noch einmal, bis sie sitzen.</p>
 <div class="tondo" style="max-width:260px;margin:24px auto 30px"><span class="gr flash">${c}</span></div>${q.html}<p class="fb" id="fb"></p></div>`;q.bind()}
-function next(){S.si<5?go({si:S.si+1,ph:'learn',k:0}):go({scr:'tempo',ph:'intro'})}
+function next(){S.si<5?go({si:S.si+1,ph:'learn',k:0}):go({scr:'quiz',ph:'q',k:0})}
+const QZ=[
+['ὁρμή','hormē','Trieb, Antrieb','Stoa','Jedes Lebewesen hat einen naturgemäßen Trieb. Beim Menschen soll er der Vernunft folgen – schießt er über sie hinaus, wird daraus ein Affekt. Lat. <i>impetus, appetitus</i>.'],
+['πρόνοια','pronoia','Vorsehung','Stoa','Der göttliche Logos lenkt die Welt planvoll und zum Besten. Lat. <i>providentia</i> – vgl. Senecas Schrift <i>De providentia</i>.'],
+['καθῆκον','kathēkon','das Angemessene, Pflicht','Stoa','Eine Handlung, die zur eigenen Natur passt und sich vernünftig begründen lässt. Cicero übersetzt <i>officium</i> – daher <i>De officiis</i>.'],
+['ἀδιάφορα','adiaphora','gleichgültige Dinge','Stoa','Reichtum, Gesundheit, Ruhm, sogar das Leben: weder gut noch schlecht. Gut ist allein die Tugend. Lat. <i>indifferentia</i>.'],
+['εἱμαρμένη','heimarmenē','Schicksal','Stoa','Eine unauflösliche Kette von Ursachen, die alles bestimmt. Lat. <i>fatum</i> – Seneca zitiert Kleanthes: <i>ducunt volentem fata, nolentem trahunt</i>.'],
+['πνεῦμα','pneuma','Hauch, Lebensgeist','Stoa','Ein feuriger Hauch, der alles durchdringt und zusammenhält – vom Stein bis zur menschlichen Seele. Lat. <i>spiritus</i>.'],
+['κανών','kanōn','Richtschnur, Maßstab','Kepos','Epikurs Erkenntnislehre heißt „Kanonik“: Wahrnehmungen und Gefühle sind die Maßstäbe dafür, was wahr ist.'],
+['παρέγκλισις','parenklisis','Abweichung (der Atome)','Kepos','Atome weichen minimal von ihrer Fallbahn ab. So stoßen sie zusammen – und so wird auch freier Wille möglich. Lukrez nennt es <i>clinamen</i>.'],
+['εἴδωλα','eidōla','Abbilder','Kepos','Dinge senden hauchdünne Atomhäutchen aus, die in unsere Augen gelangen – so sehen wir. Bei Lukrez <i>simulacra</i>.'],
+['ἐπιθυμία','epithymia','Begierde','beide','Epikur unterscheidet natürliche und notwendige, natürliche, aber nicht notwendige und leere Begierden. Für die Stoa ist die Begierde einer der vier Grundaffekte.'],
+['τέλος','telos','Ziel, Endzweck','beide','Beide Schulen fragen nach dem Endziel des Lebens: für die Stoa die Tugend, für Epikur die Lust als Freiheit von Schmerz und Unruhe.'],
+['φόβος','phobos','Furcht','beide','Epikur will von der Furcht vor Göttern und Tod befreien. Für die Stoa ist Furcht einer der vier Grundaffekte, die der Weise überwindet.']];
+let qz=[];
+function quiz(){if(S.k===0&&S.ph!=='q2'&&!qz.length)qz=shuf(QZ);if(!qz.length)qz=shuf(QZ);
+if(S.k>=qz.length){app.innerHTML=`<div class="panel"><p class="kicker">Test geschafft</p><h2 class="big">Zwölf neue Begriffe gelesen!</h2><p class="lead">Ohne sie je gesehen zu haben – das ist der Beweis: Du kannst Griechisch lesen. Jetzt geht es aufs Tempo.</p><button class="go" id="b">Weiter zum Tempo-Lesen →</button></div>`;document.getElementById('b').onclick=()=>{qz=[];go({scr:'tempo',ph:'intro',k:0})};return}
+const w=qz[S.k];
+const q=opts(w[1],wrongWords(w,QZ),ok=>{if(ok){S.pts++;hud()}document.getElementById('fb').innerHTML=`<span class="${ok?'ok':'no'}">${w[1]} = „${w[2]}“</span>`;document.getElementById('sch').hidden=false;document.getElementById('sch').querySelector('button').focus()});
+app.innerHTML=`<div class="panel"><p class="kicker">Test · Begriff ${S.k+1} von ${qz.length}</p><h2>Unbekannte Wörter aus Stoa und Kepos</h2><p class="small">Alle 24 Buchstaben sind bekannt – diese Wörter hast du noch nie gesehen. 1. Welche Umschrift stimmt? 2. Zu welcher Schule gehört der Begriff?</p>
+<div class="tondo" style="max-width:280px;margin:24px auto 30px"><span class="gr" style="font-size:${w[0].length>9?36:54}px">${w[0]}</span></div>${q.html}<p class="fb" id="fb"></p>
+<div id="sch" hidden><p><b>Stoa, Kepos – oder beide?</b></p><div class="btns">${['Stoa','Kepos','beide'].map(x=>`<button class="opt" data-s="${x}" style="flex:1 1 120px;text-align:center">${x}</button>`).join('')}</div><div id="ex"></div></div></div>`;q.bind();
+app.querySelectorAll('#sch .opt').forEach(b=>b.onclick=()=>{if(app.querySelector('#sch .right'))return;const ok=b.dataset.s===w[3];if(ok){S.pts++;hud()}b.classList.add(ok?'right':'wrong');app.querySelector(`#sch [data-s="${w[3]}"]`).classList.add('right');
+ document.getElementById('ex').innerHTML=`<p class="note"><b>${w[0]} · ${w[3]==='beide'?'Stoa und Kepos':w[3]}.</b> ${w[4]}</p><button class="go" id="n">Weiter →</button>`;const n=document.getElementById('n');n.focus();n.onclick=()=>go({k:S.k+1})})}
+
 
 let tt=null,cur=null,tr=0,tw=0,tleft=90;
 function tempo(){if(S.ph==='intro'){app.innerHTML=`<div class="panel"><p class="kicker">Alle 24 Buchstaben gelernt</p><h2 class="big">Tempo-Lesen</h2><p class="lead">90 Sekunden. Begriffe aus Stoa und Kepos erscheinen – wähle die richtige Umschrift. Vorsicht: Eine Antwort ist immer die „Falle“, die griechische Buchstaben wie lateinische liest.</p>${S.best?`<p>Bisheriger Rekord auf diesem Gerät: <b>${S.best}</b></p>`:''}<button class="go" id="b">Los!</button></div>`;document.getElementById('b').onclick=()=>{tr=tw=0;tleft=90;go({ph:'run'});tt=setInterval(()=>{tleft--;const b=document.getElementById('tb');if(b)b.style.width=(tleft/90*100)+'%';const t=document.getElementById('tl');if(t)t.textContent=tleft;if(tleft<=0){clearInterval(tt);go({ph:'done'})}},1000)};return}
